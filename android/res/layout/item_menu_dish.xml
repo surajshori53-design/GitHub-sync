@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FFFFFF"
+    android:paddingVertical="14dp">
+
+    <!-- FSSAI Veg / Non-Veg Symbol -->
+    <ImageView
+        android:id="@+id/ivDietaryBadge"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:contentDescription="@string/dietary_type"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:src="@drawable/ic_veg_indicator" />
+
+    <TextView
+        android:id="@+id/tvBestseller"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:text="Bestseller"
+        android:textColor="#E23744"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/ivDietaryBadge"
+        app:layout_constraintStart_toEndOf="@id/ivDietaryBadge"
+        app:layout_constraintTop_toTopOf="@id/ivDietaryBadge"
+        tools:visibility="visible" />
+
+    <!-- Dish Name, Price & Description -->
+    <TextView
+        android:id="@+id/tvDishName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="16dp"
+        android:textColor="#1C1C1C"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/cardDishThumbnail"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivDietaryBadge"
+        tools:text="Royal Hyderabadi Chicken Dum Biryani" />
+
+    <TextView
+        android:id="@+id/tvDishPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="#1C1C1C"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvDishName"
+        tools:text="₹329" />
+
+    <TextView
+        android:id="@+id/tvDishDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="16dp"
+        android:ellipsize="end"
+        android:lineSpacingExtra="2dp"
+        android:maxLines="2"
+        android:textColor="#595959"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toStartOf="@id/cardDishThumbnail"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvDishPrice"
+        tools:text="Slow-cooked saffron basmati rice layered with marinated chicken and mint raita." />
+
+    <!-- Right Dish Image -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardDishThumbnail"
+        android:layout_width="112dp"
+        android:layout_height="96dp"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeColor="#EFEFEF"
+        app:strokeWidth="1dp">
+
+        <ImageView
+            android:id="@+id/ivDishImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/dish_image"
+            android:scaleType="centerCrop" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- ADD Button (when quantity == 0) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdd"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="94dp"
+        android:layout_height="38dp"
+        android:layout_marginTop="-16dp"
+        android:backgroundTint="#FFFFFF"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="ADD +"
+        android:textColor="#E23744"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:cornerRadius="10dp"
+        app:layout_constraintEnd_toEndOf="@id/cardDishThumbnail"
+        app:layout_constraintStart_toStartOf="@id/cardDishThumbnail"
+        app:layout_constraintTop_toBottomOf="@id/cardDishThumbnail"
+        app:strokeColor="#E23744"
+        app:strokeWidth="1.2dp" />
+
+    <!-- Quantity Stepper Controls (- 1 +) (when quantity > 0) -->
+    <LinearLayout
+        android:id="@+id/layoutQuantityStepper"
+        android:layout_width="94dp"
+        android:layout_height="38dp"
+        android:layout_marginTop="-16dp"
+        android:background="@drawable/bg_crimson_stepper"
+        android:elevation="2dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@id/cardDishThumbnail"
+        app:layout_constraintStart_toStartOf="@id/cardDishThumbnail"
+        app:layout_constraintTop_toBottomOf="@id/cardDishThumbnail">
+
+        <ImageButton
+            android:id="@+id/btnDecreaseQty"
+            android:layout_width="32dp"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/decrease_quantity"
+            android:src="@drawable/ic_minus_white_16" />
+
+        <TextView
+            android:id="@+id/tvQuantity"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="1" />
+
+        <ImageButton
+            android:id="@+id/btnIncreaseQty"
+            android:layout_width="32dp"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/increase_quantity"
+            android:src="@drawable/ic_plus_white_16" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="#F2F2F2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnAdd" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

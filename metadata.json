@@ -1,0 +1,6 @@
+{
+  "name": "Deskpro",
+  "description": "Modern high-converting Indian food delivery mobile app UI with instant search, curated categories, restaurant menus, offers, and seamless ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:paddingTop="16dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/tvCategoryTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="#1C1C1C"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="Recommended (3)" />
+
+    <ImageView
+        android:id="@+id/ivExpandChevron"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:contentDescription="@string/toggle_category"
+        android:src="@drawable/ic_chevron_up_24" />
+</LinearLayout>
